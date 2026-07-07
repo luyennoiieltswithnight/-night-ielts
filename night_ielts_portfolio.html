@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>night.ielts - Portfolio Giáo Viên</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            900: '#050511',
+                            800: '#0c0f22',
+                            700: '#1a1d36',
+                        },
+                        neon: {
+                            purple: '#a855f7',
+                            blue: '#38bdf8',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050511;
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 5, 17, 0.85), rgba(5, 5, 17, 0.95)),
+                url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(12, 15, 34, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #a855f7, #38bdf8);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050511; }
+        ::-webkit-scrollbar-thumb { background: #1a1d36; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="fixed w-full top-0 z-50 bg-night-900/80 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-heading text-2xl font-bold text-white tracking-wider interactive-link">
+                night.<span class="text-neon-purple">ielts</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-neon-blue transition-colors interactive-link">Giới thiệu</a>
+                <a href="#achievements" class="hover:text-neon-blue transition-colors interactive-link">Thành tích</a>
+                <a href="#expertise" class="hover:text-neon-blue transition-colors interactive-link">Chuyên môn</a>
+                <a href="#records" class="hover:text-neon-blue transition-colors interactive-link">Lớp học</a>
+            </div>
+            <a href="#contact" class="hidden md:block interactive px-5 py-2 rounded-full border border-white/20 hover:border-neon-blue hover:bg-neon-blue/10 transition-all text-sm font-medium">
+                Liên hệ học
+            </a>
+            <button class="md:hidden text-white interactive">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-24">
+        <section id="about" class="min-h-[90vh] flex items-center relative py-12">
+            <div class="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-neon-purple/20 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute top-1/2 right-1/4 translate-x-1/4 -translate-y-1/2 w-96 h-96 bg-neon-blue/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="reveal">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neon-blue mb-6">
+                        Giáo viên IELTS & Tiếng Anh Giao Tiếp
+                    </div>
+                    <h1 class="font-heading text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Định hướng tư duy, <br>
+                        <span class="text-gradient">Bứt phá giới hạn.</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed font-light">
+                        Giáo viên IELTS với hơn 3 năm kinh nghiệm giảng dạy, chuyên hướng dẫn kỹ năng Speaking, Writing và Reading cho người học từ trình độ mất gốc đến 7.0+. 
+                        Cựu sinh viên Đại học Ngoại Thương (FTU).
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8">
+                        <!-- ẢNH PROFILE CỦA BẠN (Đã fix link Google Drive cực nét) -->
+                        <img src="https://drive.google.com/thumbnail?id=1nNyrPqy7X_q5bhYsaWZlIF-SXiXm2f0B&sz=w1000" alt="Profile" class="w-24 h-24 rounded-full border-2 border-neon-purple object-cover shadow-[0_0_15px_rgba(168,85,247,0.5)] shrink-0 interactive">
+                        
+                        <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
+                            <div class="glass-card px-4 py-3 rounded-xl flex flex-col items-center sm:items-start">
+                                <span class="text-2xl font-heading font-bold text-white">3+</span>
+                                <span class="text-xs text-slate-400">Năm kinh nghiệm</span>
+                            </div>
+                            <div class="glass-card px-4 py-3 rounded-xl flex flex-col items-center sm:items-start">
+                                <span class="text-2xl font-heading font-bold text-white">70+</span>
+                                <span class="text-xs text-slate-400">Học viên đạt target</span>
+                            </div>
+                            <div class="glass-card px-4 py-3 rounded-xl flex flex-col items-center sm:items-start">
+                                <span class="text-2xl font-heading font-bold text-white"><i class="fas fa-graduation-cap"></i></span>
+                                <span class="text-xs text-slate-400">Cựu sinh viên FTU</span>
+                <!-- Lưới ảnh/video nhỏ bên phải (thêm nhiều chỗ để ảnh/video) -->
+                <div class="relative reveal animate-float grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <!-- Cột 1 -->
+                        <!-- THAY ẢNH DẠY HỌC 1 Ở DÒNG DƯỚI (Thay link trong src="...") -->
+                        <div class="glass-card rounded-xl overflow-hidden aspect-[4/5] relative group interactive">
+                            <img src="https://drive.google.com/thumbnail?id=1cj0_rGoqaucGAbU9V9j6Zb7SNUYFeR37&sz=w1000" alt="Teaching" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+                        </div>
+                        <!-- VIDEO 1 - PHÁT TRỰC TIẾP (BẰNG GOOGLE DRIVE) -->
+                        <div class="glass-card rounded-xl overflow-hidden aspect-square relative shadow-lg bg-black">
+                            <iframe src="https://drive.google.com/file/d/1MaAEhhRT2CrUL3aunoMx40p_5O1X0ffb/preview" class="w-full h-full border-0 absolute inset-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <!-- Cột 2 -->
+                        <!-- VIDEO 2 - PHÁT TRỰC TIẾP -->
+                        <div class="glass-card rounded-xl overflow-hidden aspect-square relative shadow-lg bg-black">
+                            <iframe src="https://drive.google.com/file/d/15GsbNVRx1dg5kKtWECTXgdMM9K56sC33/preview" class="w-full h-full border-0 absolute inset-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                        
+                        <!-- VIDEO 3 - PHÁT TRỰC TIẾP -->
+                        <div class="glass-card rounded-xl overflow-hidden aspect-[4/5] relative shadow-lg bg-black">
+                            <iframe src="https://drive.google.com/file/d/12x6qbXrg7fyqn175cAIAPYBR3gxbvlYj/preview" class="w-full h-full border-0 absolute inset-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-24 bg-night-900/40 border-y border-white/5 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                    <div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Thành Tích <span class="text-gradient">Học Viên</span></h2>
+                        <p class="text-slate-400 max-w-xl">Một vài thành tích học viên và phản hồi chân thực nhất từ quá trình đồng hành cùng mình.</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 text-3xl font-heading font-bold text-white">
+                        <span class="text-neon-purple">70+</span> Học viên đạt target
+                    </div>
+                </div>
+
+                <!-- Lưới hình ảnh thành tích -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Bảng điểm 1 (Dọc) -->
+                    <div class="col-span-1 row-span-2 glass-card rounded-xl overflow-hidden relative group reveal interactive cursor-pointer" onclick="openImage('https://drive.google.com/thumbnail?id=1Ufvae0GrCLo2gXlxB890VIFI-zaHznn0&sz=w1000')">
+                        <img src="https://drive.google.com/thumbnail?id=1Ufvae0GrCLo2gXlxB890VIFI-zaHznn0&sz=w1000" alt="Bảng điểm 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="flex items-center justify-between">
+                                <p class="text-white font-bold text-sm">Overall 7.5</p>
+                                <i class="fas fa-expand-alt text-white/70"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tin nhắn feedback 1 (Ngang) -->
+                    <div class="col-span-2 glass-card rounded-xl overflow-hidden aspect-video relative group reveal interactive cursor-pointer" style="transition-delay: 100ms;" onclick="openImage('https://drive.google.com/thumbnail?id=1zqUslyaLfhjOtu3Xd0lZ8-FT85aF4fM4&sz=w1000')">
+                        <img src="https://drive.google.com/thumbnail?id=1zqUslyaLfhjOtu3Xd0lZ8-FT85aF4fM4&sz=w1000" alt="Feedback 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-3xl text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bảng điểm 2 (Vuông) -->
+                    <div class="col-span-1 glass-card rounded-xl overflow-hidden aspect-square relative group reveal interactive cursor-pointer" style="transition-delay: 200ms;" onclick="openImage('https://drive.google.com/thumbnail?id=1Y2A0aHOlMXvUZF_UexvtEHWrnxcNJvl2&sz=w1000')">
+                        <img src="https://drive.google.com/thumbnail?id=1Y2A0aHOlMXvUZF_UexvtEHWrnxcNJvl2&sz=w1000" alt="Bảng điểm 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-3xl text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Tin nhắn feedback 2 (Vuông) -->
+                    <div class="col-span-1 glass-card rounded-xl overflow-hidden aspect-square relative group reveal interactive cursor-pointer" style="transition-delay: 300ms;" onclick="openImage('https://drive.google.com/thumbnail?id=15n8ZD0-YdCgkzA94_2BqEqDpP-1ZH0kF&sz=w1000')">
+                        <img src="https://drive.google.com/thumbnail?id=15n8ZD0-YdCgkzA94_2BqEqDpP-1ZH0kF&sz=w1000" alt="Feedback 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-3xl text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bảng điểm 3 (Ngang) -->
+                    <div class="col-span-2 glass-card rounded-xl overflow-hidden aspect-video relative group reveal interactive cursor-pointer" style="transition-delay: 400ms;" onclick="openImage('https://drive.google.com/thumbnail?id=1LCRAl42AD1gICy_vjieW2rLscuIfBJQz&sz=w1000')">
+                        <img src="https://drive.google.com/thumbnail?id=1LCRAl42AD1gICy_vjieW2rLscuIfBJQz&sz=w1000" alt="Bảng điểm 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="flex items-center justify-between">
+                                <p class="text-white font-bold text-sm">Speaking bứt phá 7.0</p>
+                                <i class="fas fa-expand-alt text-white/70"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal relative">
+                        <i class="fas fa-quote-left text-6xl text-white/5 absolute -top-6 -left-6 z-0"></i>
+                        <h2 class="font-heading text-3xl font-bold mb-6 relative z-10">Triết lý giảng dạy</h2>
+                        <div class="glass-card p-8 rounded-2xl relative z-10 border-l-4 border-l-neon-purple">
+                            <p class="text-xl text-slate-200 font-light italic leading-relaxed mb-6">
+                                "Tôi tin rằng việc học tiếng Anh nên bắt đầu từ việc hiểu bản chất ngôn ngữ thay vì học thuộc mẹo làm bài."
+                            </p>
+                            <p class="text-slate-400">
+                                Mỗi buổi học đều hướng tới việc giúp học viên có thể <strong>tự suy luận đáp án</strong> và xây dựng tư duy phân tích, thay vì phụ thuộc một cách thụ động vào các đáp án mẫu.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <h2 class="font-heading text-3xl font-bold mb-8">Điều gì tạo nên <span class="text-gradient">sự khác biệt?</span></h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4 interactive-card p-3 rounded-lg hover:bg-white/5 transition-colors">
+                                <div class="mt-1 text-neon-blue"><i class="fas fa-check-circle"></i></div>
+                                <div>
+                                <h3 class="font-heading text-xl font-bold text-white mb-2">Tư duy thay vì học mẹo</h3>
+                                <p class="text-slate-400 text-sm leading-relaxed">Phương pháp cốt lõi: Hướng dẫn học viên <strong>hiểu bản chất ngôn ngữ</strong>. Khi bạn hiểu tại sao ngôn ngữ hoạt động như vậy, các "mẹo" sẽ trở thành hệ quả tất yếu, giúp bạn nhớ lâu và ứng dụng linh hoạt vào thực tế công việc sau này.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECORD TIẾT HỌC & PHONG CÁCH DẠY (MỚI) -->
+        <section id="records" class="py-24 bg-night-900/60 border-t border-white/5 backdrop-blur-md relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Record <span class="text-gradient">Tiết Học</span></h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto">Tham khảo phong cách giảng dạy và không khí lớp học thực tế qua các video ghi hình.</p>
+                </div>
+
+                <!-- Lưới 3 video YouTube -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Video 1 -->
+                    <div class="glass-card rounded-xl overflow-hidden aspect-video relative group reveal interactive cursor-pointer" onclick="openYoutube('CtD_uoHAbfQ')">
+                        <!-- Tự động lấy ảnh thumbnail từ YouTube -->
+                        <img src="https://img.youtube.com/vi/CtD_uoHAbfQ/maxresdefault.jpg" alt="Record 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <!-- Nút Play YouTube Style -->
+                            <div class="w-14 h-14 rounded-full bg-red-600/90 backdrop-blur-sm shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-white ml-1 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 -->
+                    <div class="glass-card rounded-xl overflow-hidden aspect-video relative group reveal interactive cursor-pointer" style="transition-delay: 100ms;" onclick="openYoutube('wyT1jlkx7UQ')">
+                        <img src="https://img.youtube.com/vi/wyT1jlkx7UQ/maxresdefault.jpg" alt="Record 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-red-600/90 backdrop-blur-sm shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-white ml-1 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 -->
+                    <div class="glass-card rounded-xl overflow-hidden aspect-video relative group reveal interactive cursor-pointer" style="transition-delay: 200ms;" onclick="openYoutube('QwPEE_WHE9M')">
+                        <img src="https://img.youtube.com/vi/QwPEE_WHE9M/maxresdefault.jpg" alt="Record 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-red-600/90 backdrop-blur-sm shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play text-white ml-1 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="py-24 relative overflow-hidden">
+    </main>
+
+    <!-- KHUNG MODAL PHÓNG TO ẢNH -->
+    <div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <button onclick="closeImage()" class="absolute top-6 right-6 text-white/70 hover:text-white hover:rotate-90 text-4xl transition-all duration-300 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="modalImage" src="" alt="Full size" class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg shadow-[0_0_50px_rgba(168,85,247,0.3)]">
+    </div>
+
+    <!-- KHUNG MODAL YOUTUBE -->
+    <div id="youtubeModal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <button onclick="closeYoutube()" class="absolute top-6 right-6 text-white/70 hover:text-white hover:rotate-90 text-4xl transition-all duration-300 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 z-10">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="w-full max-w-5xl px-4 relative">
+            <!-- Khung chứa video chuẩn 16:9 -->
+            <div class="aspect-video w-full rounded-xl overflow-hidden shadow-[0_0_40px_rgba(220,38,38,0.2)] bg-black border border-white/10 relative z-0">
+                <iframe id="youtubeIframe" src="" class="absolute inset-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-white/5 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 night.ielts. Tất cả quyền được bảo lưu.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================
+               1. HIỆU ỨNG CUỘN TRANG 
+               ========================================= */
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                    if (this.y > canvas.height) this.y = 0;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                let numberOfParticles = (canvas.width * canvas.height) / 9000;
+                for (let i = 0; i < numberOfParticles; i++) particles.push(new Particle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+            window.addEventListener('resize', initParticles);
+            
+            /* =========================================
+               4. THANH ĐIỀU HƯỚNG BÁM DÍNH 
+               ========================================= */
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'bg-night-900/95');
+                    navbar.classList.remove('bg-night-900/80');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'bg-night-900/95');
+                    navbar.classList.add('bg-night-900/80');
+                }
+            });
+        });
+
+        /* =========================================
+           5. XỬ LÝ PHÓNG TO ẢNH (MODAL IMAGE)
+           ========================================= */
+        const imageModal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+
+        function openImage(src) {
+            modalImage.src = src;
+            imageModal.classList.remove('hidden');
+            
+            // Timeout nhỏ để đảm bảo CSS transition chạy mượt
+            setTimeout(() => {
+                imageModal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeImage() {
+            imageModal.classList.remove('opacity-100');
+            
+            setTimeout(() => {
+                imageModal.classList.add('hidden');
+                modalImage.src = "";
+            }, 300);
+        }
+
+        // Bấm ra ngoài ảnh để đóng
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) {
+                closeImage();
+            }
+        });
+
+        /* =========================================
+           6. XỬ LÝ PHÓNG TO VIDEO YOUTUBE
+           ========================================= */
+        const youtubeModal = document.getElementById('youtubeModal');
+        const youtubeIframe = document.getElementById('youtubeIframe');
+
+        function openYoutube(videoId) {
+            // Gắn link video + tham số autoplay=1 để tự động chạy
+            youtubeIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            youtubeModal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                youtubeModal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeYoutube() {
+            youtubeModal.classList.remove('opacity-100');
+            
+            setTimeout(() => {
+                youtubeModal.classList.add('hidden');
+                youtubeIframe.src = ""; // Xóa link để dừng hẳn video
+            }, 300);
+        }
+
+        // Bấm ra ngoài viền video để đóng
+        youtubeModal.addEventListener('click', (e) => {
+            if (e.target.closest('.aspect-video') === null) {
+                closeYoutube();
+            }
+        });
+
+    </script>
+</body>
+</html>
